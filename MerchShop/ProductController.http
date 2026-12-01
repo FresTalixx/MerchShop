@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5248
+@productId = 2
+
+### Get all products
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+### Get a product by ID
+GET {{baseUrl}}/api/products/{{productId}}
+Accept: application/json
+
+### Add a product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Table ",
+  "price": 25,
+  "quantity": 2,
+  "isAvailable": false
+}
+
+### Add an invalid product (expects 400)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": 0,
+  "quantity": 0,
+  "isAvailable": false
+}
+
+### Delete a product by ID
+DELETE {{baseUrl}}/api/products/{{productId}}
+
+### Product ID that does not exist (expects 404)
+GET {{baseUrl}}/api/products/4294967295
+Accept: application/json

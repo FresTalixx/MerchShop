@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Merch Shop</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Merch Shop home">
+            <span class="brand-mark">M</span>
+            <span>merch<span class="brand-light">shop</span></span>
+        </a>
+        <nav>
+            <a href="#catalog">Catalog</a>
+            <a href="#checkout">Checkout</a>
+            <a href="#orders">Orders</a>
+            <a class="api-link" href="/swagger" target="_blank" rel="noreferrer">API docs ↗</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">YOUR EVERYDAY FINDS</p>
+                <h1>Good things,<br><span>in good company.</span></h1>
+                <p class="hero-copy">Browse the catalog, build an order, and keep everything in one place.</p>
+                <a class="button button-dark" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="art-sun"></span>
+                <span class="art-orbit orbit-one"></span>
+                <span class="art-orbit orbit-two"></span>
+                <span class="art-label">MADE FOR<br>THE EVERYDAY</span>
+                <span class="art-star">✳</span>
+            </div>
+        </section>
+
+        <section class="shop-layout" id="catalog">
+            <div class="main-column">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">THE COLLECTION</p>
+                        <h2>Shop the catalog</h2>
+                    </div>
+                    <button class="button button-outline button-small" id="refresh-products" type="button">Refresh</button>
+                </div>
+                <div class="product-grid" id="product-list" aria-live="polite">
+                    <p class="muted">Loading products…</p>
+                </div>
+
+                <details class="create-product">
+                    <summary><span class="plus">+</span> Add a product to the catalog</summary>
+                    <form id="product-form" class="form-grid">
+                        <label>Product name
+                            <input name="name" required minlength="3" maxlength="50" placeholder="Everyday tote">
+                        </label>
+                        <label>Price
+                            <input name="price" type="number" min="1" step="1" required placeholder="24">
+                        </label>
+                        <label>Stock quantity
+                            <input name="quantity" type="number" min="1" step="1" required placeholder="20">
+                        </label>
+                        <label class="check-label">
+                            <input name="isAvailable" type="checkbox" checked>
+                            Available to order
+                        </label>
+                        <button class="button button-dark" type="submit">Create product</button>
+                    </form>
+                </details>
+                <div class="product-inspector hidden" id="product-inspector" aria-live="polite"></div>
+            </div>
+
+            <aside class="cart-panel" id="checkout">
+                <div class="cart-heading">
+                    <div>
+                        <p class="eyebrow">READY WHEN YOU ARE</p>
+                        <h2>Your order</h2>
+                    </div>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-note">Your list is looking a little light. Add something from the catalog.</p>
+                </div>
+                <div class="cart-total">
+                    <span>Estimated total</span>
+                    <strong id="cart-total">$0</strong>
+                </div>
+                <button class="button button-accent button-wide" id="place-order" type="button" disabled>Place order <span aria-hidden="true">→</span></button>
+                <p class="fine-print">Prices are saved with your order when it is placed.</p>
+            </aside>
+        </section>
+
+        <section class="orders-section" id="orders">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Orders</h2>
+                </div>
+                <button class="button button-outline button-small" id="refresh-orders" type="button">Refresh orders</button>
+            </div>
+            <div class="orders-layout">
+                <div class="order-list" id="order-list" aria-live="polite">
+                    <p class="muted">Loading orders…</p>
+                </div>
+                <div class="order-detail" id="order-detail">
+                    <div class="detail-placeholder">
+                        <span class="placeholder-icon">↗</span>
+                        <h3>Order details</h3>
+                        <p>Select an order to see its items, or look one up by ID.</p>
+                    </div>
+                    <form id="order-lookup" class="lookup-form">
+                        <label for="order-id-input">Look up order</label>
+                        <div class="inline-fields">
+                            <input id="order-id-input" type="number" min="1" step="1" required placeholder="Order ID">
+                            <button class="button button-dark button-small" type="submit">Find order</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="/"><span class="brand-mark">M</span><span>merch<span class="brand-light">shop</span></span></a>
+        <p>A little shop for the everyday.</p>
+        <span>MerchShop API</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

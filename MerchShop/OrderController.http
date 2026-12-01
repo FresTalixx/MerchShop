@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:5248
+@productId = 3
+@orderId = 1
+
+### Get all orders
+GET {{baseUrl}}/api/orders
+Accept: application/json
+
+### Create an order (productId must be an existing product)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": {{productId}},
+      "quantity": 2
+    }
+  ]
+}
+
+### Get an order by ID (set @orderId to the ID returned by Create an order)
+GET {{baseUrl}}/api/orders/{{orderId}}
+Accept: application/json
+
+### Add more of the same product to the order (quantity is added to its existing line)
+POST {{baseUrl}}/api/orders/{{orderId}}/items?productId={{productId}}&quantity=3
+
+### Verify the order line quantity and total after adding the item
+GET {{baseUrl}}/api/orders/{{orderId}}
+Accept: application/json
+
+### Remove a product from the order
+DELETE {{baseUrl}}/api/orders/{{orderId}}/items/{{productId}}
+
+### Verify the item was removed
+GET {{baseUrl}}/api/orders/{{orderId}}
+Accept: application/json
+
+### Create an invalid order with no items (expects 400)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "items": []
+}
+
+### Create an order with a product ID that does not exist (expects 404)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": 4294967295,
+      "quantity": 1
+    }
+  ]
+}
+
+### Add a zero quantity (expects 400)
+POST {{baseUrl}}/api/orders/{{orderId}}/items?productId={{productId}}&quantity=0
+
+### Get an order that does not exist (expects 404)
+GET {{baseUrl}}/api/orders/4294967295
+Accept: application/json
