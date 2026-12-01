@@ -7,6 +7,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MerchShop.Controllers;
 
+// POST /api/orders — створює порожній кошик, повертає 201 і його id
+// GET /api/orders/{id} — перегляд кошика (OrderDto): позиції з назвою, кількістю, ціною та сумою рядка + загальна сума
+// POST /api/orders/{id}/items — тіло { "productId": 3, "quantity": 2 }. Якщо товар уже є в кошику, збільшити кількість
+// DELETE /api/orders/{id}/items/{productId} — прибрати позицію з кошика
+
 [ApiController]
 [Route("api/orders")]
 public class OrderControlller : ControllerBase
@@ -73,6 +78,7 @@ public class OrderControlller : ControllerBase
         }
 
         var order = _mapper.Map<Order>(request);
+        order.Status = OrderPlaceResult.Created;
         foreach (var requestedItem in request.Items)
         {
             var product = await _productService.GetProductById(requestedItem.ProductId);
@@ -123,6 +129,10 @@ public class OrderControlller : ControllerBase
             return NotFound();
         }
         
+        if (order.Status == OrderPlaceResult.Placed)
+        {
+            return Conflict("Cannot delete order because it is placed");
+        }
         
         var existingItem = order.Items.FirstOrDefault(item => item.ProductId == productId);
         if (existingItem != null)
@@ -171,10 +181,34 @@ public class OrderControlller : ControllerBase
         {
             return NotFound();
         }
-
+        
+        if (order.Status == OrderPlaceResult.Placed)
+        {
+            return Conflict("Cannot delete order because it is placed");
+        }
+        
         order.Items.Remove(item);
         await _orderService.SaveChangesAsync();
 
+        return NoContent();
+    }
+
+    [HttpPost("{id}/checkout")]
+    public async Task<IActionResult> CheckoutOrder(uint id)
+    {
+        var order = await _orderService.GetOrderById(id);
+        if (order == null)
+        {
+            return NotFound("Order is not found"); //404
+        }
+
+        if (order.Items.Count == 0)
+        {
+            return BadRequest("Cannot checkout an empty order."); //400
+        }
+        
+        order.Status = OrderPlaceResult.Placed;
+        await _orderService.SaveChangesAsync();
         return NoContent();
     }
     

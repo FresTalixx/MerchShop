@@ -1,0 +1,132 @@
+@baseUrl = http://localhost:5248
+
+# Run all requests in order against a local test database. The requests create a product and two orders.
+
+### Create a product for both orders
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Checkout test product",
+  "price": 25,
+  "quantity": 10,
+  "isAvailable": true
+}
+
+> {%
+  client.test("Product is created", function () {
+    client.assert(response.status === 201, "Expected 201 Created");
+    client.assert(response.body.id > 0, "Expected a product ID");
+    client.global.set("checkoutProductId", response.body.id);
+  });
+%}
+
+### Create a new order with two units
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [{ "productId": {{checkoutProductId}}, "quantity": 2 }]
+}
+
+> {%
+  client.test("Order is created", function () {
+    client.assert(response.status === 201, "Expected 201 Created");
+    client.assert(response.body.id > 0, "Expected an order ID");
+    client.global.set("checkoutOrderId", response.body.id);
+  });
+%}
+
+### Confirm a new order can be edited before checkout
+POST {{baseUrl}}/api/orders/{{checkoutOrderId}}/items?productId={{checkoutProductId}}&quantity=1
+
+> {%
+  client.test("New order accepts item changes", function () {
+    client.assert(response.status === 204, "Expected 204 No Content");
+  });
+%}
+
+### Checkout the order
+POST {{baseUrl}}/api/orders/{{checkoutOrderId}}/checkout
+
+> {%
+  client.test("Checkout succeeds", function () {
+    client.assert(response.status === 204, "Expected 204 No Content");
+  });
+%}
+
+### Try adding another unit after checkout
+POST {{baseUrl}}/api/orders/{{checkoutOrderId}}/items?productId={{checkoutProductId}}&quantity=1
+
+> {%
+  client.test("Placed order rejects additions", function () {
+    client.assert(response.status === 409, "Expected 409 Conflict");
+  });
+%}
+
+### Try removing the item after checkout
+DELETE {{baseUrl}}/api/orders/{{checkoutOrderId}}/items/{{checkoutProductId}}
+
+> {%
+  client.test("Placed order rejects removals", function () {
+    client.assert(response.status === 409, "Expected 409 Conflict");
+  });
+%}
+
+### Verify the placed order still has three units
+GET {{baseUrl}}/api/orders/{{checkoutOrderId}}
+Accept: application/json
+
+> {%
+  client.test("Placed order retains its original item and total", function () {
+    client.assert(response.status === 200, "Expected 200 OK");
+    client.assert(response.body.items.length === 1, "Expected one item line");
+    const item = response.body.items[0];
+    client.assert(item.productId === Number(client.global.get("checkoutProductId")), "Unexpected product");
+    client.assert(item.quantity === 3, "Expected three units");
+    client.assert(response.body.totalPrice === 75, "Expected an order total of 75");
+  });
+%}
+
+### Create a second order for the empty-order case
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [{ "productId": {{checkoutProductId}}, "quantity": 1 }]
+}
+
+> {%
+  client.test("Second order is created", function () {
+    client.assert(response.status === 201, "Expected 201 Created");
+    client.assert(response.body.id > 0, "Expected a second order ID");
+    client.global.set("emptyCheckoutOrderId", response.body.id);
+  });
+%}
+
+### Empty the second order by removing its only item
+DELETE {{baseUrl}}/api/orders/{{emptyCheckoutOrderId}}/items/{{checkoutProductId}}
+
+> {%
+  client.test("New order allows item removal", function () {
+    client.assert(response.status === 204, "Expected 204 No Content");
+  });
+%}
+
+### Try checking out the empty order
+POST {{baseUrl}}/api/orders/{{emptyCheckoutOrderId}}/checkout
+
+> {%
+  client.test("Checkout rejects an empty order", function () {
+    client.assert(response.status === 400, "Expected 400 Bad Request");
+  });
+%}
+
+### Try checking out a missing order
+POST {{baseUrl}}/api/orders/4294967295/checkout
+
+> {%
+  client.test("Checkout rejects a missing order", function () {
+    client.assert(response.status === 404, "Expected 404 Not Found");
+  });
+%}

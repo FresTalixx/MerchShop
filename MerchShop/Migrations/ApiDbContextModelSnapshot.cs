@@ -32,6 +32,9 @@ namespace MerchShop.Migrations
                     b.Property<uint>("Quantity")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.ToTable("Orders");
