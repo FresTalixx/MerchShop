@@ -238,75 +238,59 @@ public class TestOrderController
     [Fact]
     public async Task AddItemToOrder_ReturnsOrderNotFound()
     {
-        var order = GetTestOrder();
-        _orderServiceMock.Setup(s =>
-            s.GetOrderById(order.Id)).
-            ReturnsAsync((Order?)null);
-        
-        var orderItem = new OrderItem { ProductId = 3, Quantity = 2 };
-        var result = await _orderController.AddItemToOrder(
-            order.Id,
-            orderItem.ProductId,
-            orderItem.Quantity);
+        const int orderId = 1;
+        var product = new Product { Id = 3 };
+        _productServiceMock.Setup(s => s.GetProductById(product.Id)).ReturnsAsync(product);
+        _orderServiceMock.Setup(s => s.GetOrderById(orderId)).ReturnsAsync((Order?)null);
+
+        var result = await _orderController.AddItemToOrder(orderId, product.Id, 2);
         
         Assert.IsType<NotFoundResult>(result);
-        _orderServiceMock.Verify(s => s.GetOrderById(order.Id), Times.Once);
-       }
+        _orderServiceMock.Verify(s => s.GetOrderById(orderId), Times.Once);
+    }
 
     [Fact]
     public async Task AddItemToOrder_ReturnsItemNotFound()
     {
-        var order = GetTestOrder();
-        _orderServiceMock.Setup(s =>
-            s.GetOrderById(order.Id)).ReturnsAsync(order);
-
+        const int orderId = 1;
         const int productId = 999;
-        var result = await _orderController.AddItemToOrder(
-            order.Id,
-            productId,
-            order.Quantity);
+        _productServiceMock.Setup(s => s.GetProductById(productId)).ReturnsAsync((Product?)null);
+
+        var result = await _orderController.AddItemToOrder(orderId, productId, 2);
 
         Assert.IsType<NotFoundResult>(result);
-        _orderServiceMock.Verify(s => s.GetOrderById(order.Id), Times.Once);
+        _productServiceMock.Verify(s => s.GetProductById(productId), Times.Once);
+        _orderServiceMock.Verify(s => s.GetOrderById(It.IsAny<int>()), Times.Never);
     }
 
     [Fact]
     public async Task AddItemToOrder_ReturnsConflict()
     {
         var order = GetTestOrder();
-        _orderServiceMock.Setup(s =>
-            s.GetOrderById(order.Id))
-            .ReturnsAsync(order);
-        
-        const int productId = 1;
+        var product = order.Items.First().Product;
         order.Status = OrderPlaceResult.Placed;
-        var result = await _orderController.AddItemToOrder(
-            order.Id,
-            productId,
-            order.Quantity);
+
+        _productServiceMock.Setup(s => s.GetProductById(product.Id)).ReturnsAsync(product);
+        _orderServiceMock.Setup(s => s.GetOrderById(order.Id)).ReturnsAsync(order);
+
+        var result = await _orderController.AddItemToOrder(order.Id, product.Id, order.Quantity);
         
         Assert.IsType<ConflictObjectResult>(result);
         _orderServiceMock.Verify(s => s.GetOrderById(order.Id), Times.Once);
-        
     }
     
     [Fact]
     public async Task AddItemToOrder_ReturnsNoContent()
     {
         var order = GetTestOrder();
-        _orderServiceMock.Setup(s =>
-            s.GetOrderById(order.Id))
-            .ReturnsAsync(order);
-        
-        const int productId = 1;
-        var result = await _orderController.AddItemToOrder(
-            order.Id,
-            productId,
-            order.Quantity);
+        var product = order.Items.First().Product;
+        _productServiceMock.Setup(s => s.GetProductById(product.Id)).ReturnsAsync(product);
+        _orderServiceMock.Setup(s => s.GetOrderById(order.Id)).ReturnsAsync(order);
+
+        var result = await _orderController.AddItemToOrder(order.Id, product.Id, order.Quantity);
         
         Assert.IsType<NoContentResult>(result);
         _orderServiceMock.Verify(s => s.GetOrderById(order.Id), Times.Once);
-        
     }
     
     [Fact]

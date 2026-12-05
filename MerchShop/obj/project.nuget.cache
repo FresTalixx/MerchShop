@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "cXdEz9dld6k=",
+  "dgSpecHash": "123uUV07GUA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\frest\\RiderProjects\\MerchShop\\MerchShop\\MerchShop.csproj",
+  "projectFilePath": "C:\\Users\\frest\\RiderProjects\\MerchShopNew\\MerchShop\\MerchShop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\frest\\.nuget\\packages\\automapper\\17.0.0\\automapper.17.0.0.nupkg.sha512",
     "C:\\Users\\frest\\.nuget\\packages\\castle.core\\5.2.1\\castle.core.5.2.1.nupkg.sha512",

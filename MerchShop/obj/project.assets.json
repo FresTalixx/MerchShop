@@ -2928,11 +2928,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\frest\\RiderProjects\\MerchShop\\MerchShop\\MerchShop.csproj",
+      "projectUniqueName": "C:\\Users\\frest\\RiderProjects\\MerchShopNew\\MerchShop\\MerchShop.csproj",
       "projectName": "MerchShop",
-      "projectPath": "C:\\Users\\frest\\RiderProjects\\MerchShop\\MerchShop\\MerchShop.csproj",
+      "projectPath": "C:\\Users\\frest\\RiderProjects\\MerchShopNew\\MerchShop\\MerchShop.csproj",
       "packagesPath": "C:\\Users\\frest\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\frest\\RiderProjects\\MerchShop\\MerchShop\\obj\\",
+      "outputPath": "C:\\Users\\frest\\RiderProjects\\MerchShopNew\\MerchShop\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
