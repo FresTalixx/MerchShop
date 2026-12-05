@@ -17,9 +17,9 @@ public class OrderDtoValidation : AbstractValidator<CreateOrderDto>
         RuleForEach(x => x.Items).ChildRules(item =>
         {
             item.RuleFor(x => x.ProductId)
-                .GreaterThan(0u).WithMessage("Product ID must be greater than 0");
+                .GreaterThan(0).WithMessage("Product ID must be greater than 0");
             item.RuleFor(x => x.Quantity)
-                .GreaterThan(0u).WithMessage("Quantity must be greater than 0");
+                .GreaterThan(0).WithMessage("Quantity must be greater than 0");
         });
     }
 }

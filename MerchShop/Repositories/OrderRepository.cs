@@ -20,7 +20,7 @@ public class OrderRepository : BaseRepository<Order>
             .ToListAsync();
     }
 
-    public async Task<Order?> GetByIdWithItems(uint id)
+    public async Task<Order?> GetByIdWithItems(int id)
     {
         return await _context.Orders
             .Include(order => order.Items)

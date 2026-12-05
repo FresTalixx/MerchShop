@@ -7,6 +7,6 @@ public class CreateOrderDto
 
 public class CreateOrderItemDto
 {
-    public uint ProductId { get; set; }
-    public uint Quantity { get; set; }
+    public int ProductId { get; set; }
+    public int Quantity { get; set; }
 }

@@ -6,7 +6,7 @@ using MerchShop.Repositories;
 
 namespace MerchShop.Services;
 
-public class ProductService
+public class ProductService : IProductService
 {
     private readonly ProductRepository _productRepository;
     public readonly ProductDtoValidator _productValidator;
@@ -29,12 +29,12 @@ public class ProductService
         return await _productRepository.GetAll();
     }
     
-    public async Task<Product?> GetProductById(uint id)
+    public async Task<Product?> GetProductById(int id)
     {
         return await _productRepository.GetById(id);
     }
     
-    public async Task<ProductDeletionResult> DeleteProduct(uint id)
+    public async Task<ProductDeletionResult> DeleteProduct(int id)
     {
         var product = await _productRepository.GetById(id);
         if (product == null)

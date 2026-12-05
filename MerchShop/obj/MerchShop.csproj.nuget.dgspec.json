@@ -115,10 +115,6 @@
             "Swashbuckle.AspNetCore.SwaggerUI": {
               "target": "Package",
               "version": "[10.3.1, )"
-            },
-            "xunit.v3": {
-              "target": "Package",
-              "version": "[4.0.3, )"
             }
           },
           "imports": [

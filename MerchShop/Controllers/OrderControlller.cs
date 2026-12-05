@@ -16,14 +16,14 @@ namespace MerchShop.Controllers;
 [Route("api/orders")]
 public class OrderControlller : ControllerBase
 {
-    private readonly OrderService _orderService;
-    private readonly ProductService _productService;
+    private readonly IOrderService _orderService;
+    private readonly IProductService _productService;
     private readonly IMapper _mapper;
     private readonly IValidator<CreateOrderDto> _validator;
 
     public OrderControlller(
-        OrderService orderService,
-        ProductService productService,
+        IOrderService orderService,
+        IProductService productService,
         IMapper mapper,
         IValidator<CreateOrderDto> validator)
     {
@@ -51,7 +51,7 @@ public class OrderControlller : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetOrderById(uint id)
+    public async Task<IActionResult> GetOrderById(int id)
     {
         var order = await _orderService.GetOrderById(id);
         if (order == null)
@@ -110,7 +110,7 @@ public class OrderControlller : ControllerBase
     /// <param name="quantity"></param>
     /// <returns></returns>
     [HttpPost("{id}/items")]
-    public async Task<IActionResult> AddItemToOrder(uint id, uint productId, uint quantity)
+    public async Task<IActionResult> AddItemToOrder(int id, int productId, int quantity)
     {
         if (quantity == 0)
         {
@@ -137,11 +137,6 @@ public class OrderControlller : ControllerBase
         var existingItem = order.Items.FirstOrDefault(item => item.ProductId == productId);
         if (existingItem != null)
         {
-            if (uint.MaxValue - existingItem.Quantity < quantity)
-            {
-                return BadRequest("The requested quantity is too large.");
-            }
-
             existingItem.Quantity += quantity;
         }
         else
@@ -168,7 +163,7 @@ public class OrderControlller : ControllerBase
     /// <param name="productId"></param>
     /// <returns></returns>
     [HttpDelete("{id}/items/{productId}")]
-    public async Task<IActionResult> DeleteProduct(uint id, uint productId)
+    public async Task<IActionResult> DeleteProduct(int id, int productId)
     {
         var order = await _orderService.GetOrderById(id);
         if (order == null)
@@ -194,7 +189,7 @@ public class OrderControlller : ControllerBase
     }
 
     [HttpPost("{id}/checkout")]
-    public async Task<IActionResult> CheckoutOrder(uint id)
+    public async Task<IActionResult> CheckoutOrder(int id)
     {
         var order = await _orderService.GetOrderById(id);
         if (order == null)
@@ -211,6 +206,4 @@ public class OrderControlller : ControllerBase
         await _orderService.SaveChangesAsync();
         return NoContent();
     }
-    
-    
 }

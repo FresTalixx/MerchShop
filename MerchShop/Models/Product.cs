@@ -5,7 +5,7 @@ public class Product
     /// <summary>
     /// The unique identifier of the product.
     /// </summary>
-    public uint Id { get; set; }
+    public int Id { get; set; }
     
     /// <summary>
     /// The name of the product.
@@ -20,12 +20,12 @@ public class Product
     /// <summary>
     /// The price of the product.
     /// </summary>
-    public uint Price { get; set; }
+    public int Price { get; set; }
     
     /// <summary>
     /// The quantity of the product.
     /// </summary>
-    public uint Quantity { get; set; }
+    public int Quantity { get; set; }
     
     /// <summary>
     /// Indicates whether the product is available.

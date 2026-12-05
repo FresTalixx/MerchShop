@@ -1,6 +1,4 @@
 is_global = true
-build_property.MSBuildProjectFullPath = C:\Users\frest\RiderProjects\MerchShop\MerchShop\MerchShop.csproj
-build_property.XunitTestProjectAOT = false
 build_property.TargetFramework = net10.0
 build_property.TargetFramework = net10.0
 build_property.TargetPlatformMinVersion = 

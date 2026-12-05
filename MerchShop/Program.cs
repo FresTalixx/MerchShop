@@ -69,3 +69,5 @@ app.Use(async (/*HttpContext*/ context, /*Func<Task>*/ next) =>
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }

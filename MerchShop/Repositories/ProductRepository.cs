@@ -12,7 +12,7 @@ public class ProductRepository : BaseRepository<Product>
         _context = context;
     }
 
-    public Task<bool> IsInOrderAsync(uint productId)
+    public Task<bool> IsInOrderAsync(int productId)
     {
         return _context.OrderItems.AnyAsync(item => item.ProductId == productId);
     }

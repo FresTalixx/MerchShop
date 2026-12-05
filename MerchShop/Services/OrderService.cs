@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 namespace MerchShop.Services;
 
 
-public class OrderService
+public class OrderService : IOrderService
 {
     private readonly OrderRepository _orderRepository;
 
@@ -28,7 +28,7 @@ public class OrderService
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public async Task<Order?> GetOrderById(uint id)
+    public async Task<Order?> GetOrderById(int id)
     {
         return await _orderRepository.GetByIdWithItems(id);
     }
@@ -50,7 +50,7 @@ public class OrderService
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public async Task<bool> DeleteOrder(uint id)
+    public async Task<bool> DeleteOrder(int id)
     {
         var order = await _orderRepository.GetById(id);
         if (order == null)

@@ -10,7 +10,7 @@ public abstract class BaseRepository<T>(ApiDbContext context) : IRepository<T> w
         return await context.Set<T>().ToListAsync();
     }
 
-    public async Task<T?> GetById(uint id)
+    public async Task<T?> GetById(int id)
     {
         return await context.Set<T>().FindAsync(id);
     }

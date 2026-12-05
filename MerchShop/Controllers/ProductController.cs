@@ -11,12 +11,12 @@ namespace MerchShop.Controllers;
 [Route("api/products")]
 public class ProductController : ControllerBase
 {
-    private readonly ProductService _productService;
+    private readonly IProductService _productService;
     private readonly IValidator<ProductDto> _productDtoValidator;
     private readonly IMapper _mapper;
     
     public ProductController(
-        ProductService productService,
+        IProductService productService,
         IValidator<ProductDto> productDtoValidator,
         IMapper mapper)
     {
@@ -43,7 +43,7 @@ public class ProductController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetProductById(uint id)
+    public async Task<IActionResult> GetProductById(int id)
     {
         var product = await _productService.GetProductById(id);
         if (product == null)
@@ -81,7 +81,7 @@ public class ProductController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteProduct(uint id)
+    public async Task<IActionResult> DeleteProduct(int id)
     {
         var result = await _productService.DeleteProduct(id);
         if (result == ProductDeletionResult.NotFound)
